@@ -10,7 +10,7 @@ them on one calendar and publishes them to your channels. This repo connects it 
 Cursor or another agent to write a week of posts, check each one, and schedule it. Skryvo shows every post and
 waits for your go-ahead before anything is published.
 
-You need a Skryvo account (7-day trial: https://app.skryvo.ai) and, to publish, accounts connected under
+You need a Skryvo account (7-day free trial, no card needed: https://app.skryvo.ai) and, to publish, accounts connected under
 Settings › Connected Accounts. Step-by-step setup for each agent: https://skryvo.ai/agents/
 
 **MCP server:** `https://api.skryvo.ai/mcp` — one link for every user and client, not a secret. Clients
@@ -66,7 +66,7 @@ Channel guides for agents: [LinkedIn MCP](https://skryvo.ai/mcp/linkedin/), [X M
 
 ## Plans
 
-A 7-day trial, then Hobby, Pro or Enterprise. Limits and prices: https://skryvo.ai/pricing/
+A 7-day free trial with no card, then Hobby, Pro, Team or Agency. Scheduled posts and connected accounts are unlimited on every plan. In a team you choose which brands each person can work on, and their agent has the same limits. Limits and prices: https://skryvo.ai/pricing/
 Free AI tools with no account: https://skryvo.ai/tools/
 
 ## Privacy
