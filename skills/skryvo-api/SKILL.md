@@ -134,7 +134,7 @@ curl -s -X POST -H "$AUTH" -H "Content-Type: application/json" "$API/ads" \
 # {"generation_id","platforms":{...}}: one generation; nothing runs. A wrong platform's refusal names the right ones.
 curl -s -H "$AUTH" "$API/content?kind=article&limit=20"  # {"items":[{"id","kind","title","brand_id","created_at"}]}
 curl -s -X POST -H "$AUTH" -H "Content-Type: application/json" "$API/brands" \
-  -d '{"name":"...","website":"https://..."}'  # one voice training; read in the background. Ask first.
+  -d '{"name":"...","website":"https://..."}'  # read in the background. Ask first.
 ```
 
 ## Articles (blog channels, `kind: "blog"`)
@@ -230,5 +230,28 @@ curl -s -H "$AUTH" "$API/posts?days=7"              # scheduled and recent posts
 curl -s -X DELETE -H "$AUTH" "$API/posts/POST_ID"   # cancel before it goes out (confirm first)
 curl -s -H "$AUTH" "$API/results?days=30"           # reach, engagement, best times, top posts (7, 30 or 90)
 ```
+
+## Hear when something happens (webhooks)
+
+For an automation that should react instead of polling, register the person's own https endpoint once,
+with their go-ahead. Skryvo POSTs each event to it, signed with the secret shown once at creation.
+
+```bash
+curl -s -X POST -H "$AUTH" -H "Content-Type: application/json" "$API/webhooks" \
+  -d '{"url":"https://example.com/hooks/skryvo","events":["post.published","post.failed"]}'
+# {"id","url","events","status","secret":"whsec_…"}: keep the secret; it is never shown again
+curl -s -H "$AUTH" "$API/webhooks"                                # status "paused" after repeated failures
+curl -s -X POST -H "$AUTH" "$API/webhooks/WEBHOOK_ID/test"        # a sample of each event; resumes a paused one
+curl -s -H "$AUTH" "$API/webhooks/WEBHOOK_ID/deliveries"          # recent deliveries and their answers
+curl -s -X DELETE -H "$AUTH" "$API/webhooks/WEBHOOK_ID"
+```
+
+For a step that can't wait a minute, `drafts`, `pictures` and `articles/plan` take `"callback_url"`: they answer
+202 with `{"job_id","status":"running","secret","poll_url"}` and post the usual answer there, signed the same way,
+as `job.done` or `job.failed`. Meanwhile `curl -s -H "$AUTH" "$API/jobs/JOB_ID"` reads it.
+
+Events: post.published, post.failed, article.ready, article.failed, results.ready. Each body is
+`{"id","type","created","test","data"}`; verify `Skryvo-Signature: t=…,v1=…` as the HMAC-SHA256 of
+`<t>.<raw body>` keyed by the secret.
 
 Errors come back as `{"detail": "..."}` in plain words; pass them on as they are.

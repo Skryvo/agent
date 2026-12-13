@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "skryvo",
-  "version": "2.1.0",
-  "description": "Write posts, articles, emails, ads and listings in your brand's voice, schedule them to the channels you connect, and see how they performed.",
+  "version": "2.2.0",
+  "description": "Write, design and schedule social posts in your brand's voice to the channels you connect, write articles, emails, ads and listings, and see how they performed.",
   "author": {
     "name": "Flutter Studio LLC",
     "email": "support@skryvo.ai",
@@ -21,8 +21,8 @@
     "com.openai": {
       "interface": {
         "displayName": "Skryvo",
-        "shortDescription": "Write and schedule content",
-        "longDescription": "Skryvo is an AI content platform for marketers and founders. Connect it to plan a calendar, write social posts, articles, emails, ad copy and product listings in your brand's own voice, bring in an article you already wrote, schedule them to the accounts and blogs you connected in Skryvo, give each channel its own words, thread, poll or video, move or cancel what is scheduled, approve team posts, and read reach, engagement, best posting times and top posts. Skryvo publishes each post at its time and checks it went live. Everything runs under your Skryvo plan and settings; you sign in once and approve access.",
+        "shortDescription": "Write and schedule posts",
+        "longDescription": "Skryvo writes, designs and schedules social posts in your brand's voice, and writes articles, emails, ad copy and product listings too. Connect it to plan a calendar, write any of them, bring in an article you already wrote, schedule them to the accounts and blogs you connected in Skryvo, give each channel its own words, thread, poll or video, move or cancel what is scheduled, approve team posts, and read reach, engagement, best posting times and top posts. Skryvo publishes each post at its time and checks it went live. Everything runs under your Skryvo plan and settings; you sign in once and approve access.",
         "developerName": "Flutter Studio LLC",
         "category": "Productivity",
         "capabilities": [
@@ -43,7 +43,7 @@
         "supportURL": "https://skryvo.ai/agents/#support"
       },
       "publication": {
-        "release_notes": "Agents can bring in the person's own article with import_article, free within the plan's monthly limit, and every article tool then works on it. Pictures wear the brand's own designs where it has added them. The server now has 34 tools.",
+        "release_notes": "A post or picture that takes longer than a minute answers with a job, and job_status hands back the result, so slow calls no longer time out. A post scheduled before its channel is connected says it needs an account, then goes out once you connect it. Adding a brand no longer uses a monthly allowance. Pictures of people side by side keep everyone whole. The server has 35 tools.",
         "countries": []
       },
       "review": {

@@ -42,6 +42,8 @@ Skryvo and approve access.
 - When the person wants a picture, call `design_picture` with the approved text and the platforms it goes
   to. It designs one picture in the brand's kept look and returns a copy sized for each platform
   (`image_url`, `width`, `height`), plus the Image Studio credits used and left. It takes about a minute.
+- A `write_post` or `design_picture` that needs longer than about 45 seconds answers `status: working` with a
+  `job_id`; check `job_status` about every 30 seconds until it is done, then show its answer as usual.
 - The picture carries the post's opening line; pass `headline` (up to nine words) for other words, and
   `direction` for what the person wants, in their words, e.g. "warmer" or "bolder". `photo_id` builds it
   around one of the brand's own photos.
@@ -131,9 +133,8 @@ then write, repurpose and schedule as above.
 
 ## A new brand
 
-`add_brand` reads a brand's voice, kit and facts from its website in the background, using one of the
-month's voice trainings. Ask first; it appears in `list_brands` when it is added and improves over a few
-minutes.
+`add_brand` reads a brand's voice, kit and facts from its website in the background, and uses no
+monthly allowance. Ask first; it appears in `list_brands` when it is added and improves over a few minutes.
 
 ## Balance and defaults
 
