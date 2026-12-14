@@ -15,7 +15,7 @@
     "scheduling",
     "content"
   ],
-  "icon": "./icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://skryvo.ai/privacy",
   "skills": [
     "./skills/social-publishing"
@@ -23,7 +23,7 @@
   "mcpServers": {
     "skryvo": {
       "type": "http",
-      "url": "https://api.skryvo.ai/mcp"
+      "url": "https://api.skryvo.ai/mcp/drafts"
     }
   }
 }

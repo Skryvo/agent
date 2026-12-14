@@ -31,7 +31,7 @@ Skryvo and approve access.
   pictures). When platforms or pictures are left out, `write_post` first returns `status: "confirm"`:
   every setting with where it came from, the cost in generations and image credits, and what is left this
   month. Show it as one message, let the person turn anything on or off, then call again with their final
-  values and `confirmed: true`. With pictures on, each post comes back with its picture in the brand's look.
+  values and `confirmed: true`. With pictures on, each post's picture is placed inside its draft in Skryvo.
 - Show every draft in full, labelled by platform, before anything is scheduled. Edit on request; small
   wording changes don't need a new `write_post` call.
 - If a platform comes back with an `error` (for example, the monthly limit), report it as it is and carry
@@ -39,27 +39,30 @@ Skryvo and approve access.
 
 ## Picture
 
-- When the person wants a picture, call `design_picture` with the approved text and the platforms it goes
-  to. It designs one picture in the brand's kept look and returns a copy sized for each platform
-  (`image_url`, `width`, `height`), plus the Image Studio credits used and left. It takes about a minute.
+- A picture lives inside its draft post in Skryvo, never as a file or link of its own. Every written post is a
+  draft there: `write_post` returns its `generation_id`, and `open_in_skryvo` opens it.
+- When the person wants a picture, call `design_picture` with the `draft_id` (that `generation_id`) and the
+  platforms. It designs one picture in the brand's kept look and places a copy sized for each platform inside the
+  draft. For words the person wrote themselves, pass `text` instead: they are saved as a new draft with the
+  picture inside. It takes about a minute and returns the Image Studio credits used and left.
 - A `write_post` or `design_picture` that needs longer than about 45 seconds answers `status: working` with a
   `job_id`; check `job_status` about every 30 seconds until it is done, then show its answer as usual.
 - The picture carries the post's opening line; pass `headline` (up to nine words) for other words, and
   `direction` for what the person wants, in their words, e.g. "warmer" or "bolder". `photo_id` builds it
-  around one of the brand's own photos.
+  around one of the brand's own photos. Designing again replaces the draft's picture.
 - Where the person added their own design for that format under the brand, the picture follows its layout and
   style. Reference images for one piece are chosen in Skryvo under For this piece; don't promise them here.
-- Show every picture before scheduling. If it comes back refused (no credits, or no kept look yet), pass
-  the reason on; a brand with no kept look gets one through `brand_design` and `change_look`, with the
-  person's yes before `keep`.
-
+- You can't see the picture, so never describe it. Give the person the `open_in_skryvo` link and wait for their
+  yes to the picture before scheduling. If it comes back refused (no credits, or no kept look yet), pass the
+  reason on; a brand with no kept look gets one through `brand_design` and `change_look`, seen at
+  `open_in_skryvo`, with the person's yes before `keep`.
 ## Schedule
 
 - Never schedule without the person's clear go-ahead on the exact text, channels and time.
 - Pass times as ISO 8601 with the person's time zone offset, e.g. `2026-10-14T09:00:00-04:00`. Without
   `at`, the post goes out in about five minutes. Skryvo moves a time to its next quarter hour.
-- One `schedule_post` call covers every channel. Pass pictures as `images`, `{channel_id: image_url}`,
-  giving each channel the copy sized for its platform. `image_url` puts one picture on every channel.
+- One `schedule_post` call covers every channel. Pass the draft as `draft_id`: each channel
+  takes the picture its platform has in that draft. `image_url` is for a picture the person already has online.
 - `by_channel`, `{channel_id: {...}}`, gives a channel what is its own: `text`, `image_url`, `video_id`,
   `title`, `options`, `thread` (the posts that follow), `numbered`, `poll`, `comments`, `tiktok`, `youtube`.
   Send only what that channel's `can` lists. Anything it can't take is refused and nothing is scheduled.

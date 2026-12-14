@@ -10,7 +10,7 @@ post and waits for your go-ahead before anything is published.
 
 - List your brands and channels, and plan a calendar.
 - Write posts, articles, emails, ad copy and listings, or bring in an article you already wrote.
-- Design a post's picture in your brand's look.
+- Design a post's picture in your brand's look, placed inside the draft post in Skryvo.
 - Schedule with each channel's own words, thread, poll, comments or your own video.
 - Move, change or cancel a post, and approve team posts.
 - Read reach, engagement and your best posting times.
