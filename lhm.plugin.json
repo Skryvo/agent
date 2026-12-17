@@ -34,7 +34,7 @@
     },
     {
       "name": "picture",
-      "description": "Design the picture of a post in the brand's kept look (colours, type, logo, own photos), sized for each platform, inside its draft in Skryvo. draft_id: a written post's generation_id; without one, text is the post's words and a new draft is kept. headline: up to nine words set on the picture (else the post's opening line). direction: what the person wants, in their words (warmer, closer, bolder, calmer). photo_id: one of the brand's own photos to build it around. A new picture takes the draft's place. About a minute; spends picture credits, one picture's worth for each page shape. Slow work answers status working with a job_id."
+      "description": "Design the picture of a post in the brand's kept look (colours, type, logo, own photos), sized for each platform, inside its draft in Skryvo. draft_id: a written post's generation_id; without one, text is the post's words and a new draft is kept. headline: up to nine words set on the picture (else the post's opening line). direction: what the person wants, in their words (warmer, closer, bolder, calmer). photo_id: one of the brand's own photos to build it around. The new picture leads the draft, and the one it replaces stays there as an earlier version. About a minute; spends picture credits, one picture's worth for each page shape. Slow work answers status working with a job_id."
     },
     {
       "name": "approve",
