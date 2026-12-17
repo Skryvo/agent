@@ -77,7 +77,7 @@ Skryvo holds the yes on the exact words, pictures, account and time. Posts place
 - `picture` designs a post's picture inside that draft: pass `draft_id` (the `generation_id`) and the platforms.
   It uses the brand's kept look and places a copy sized for each platform in the draft. For words the person
   wrote themselves, pass `text` instead: they are saved as a new draft with the picture inside. It takes about a
-  minute, spends picture credits, and a new picture takes the draft's place.
+  minute, spends picture credits, and the new picture leads the draft while the one it replaces stays there as an earlier version.
 - The picture carries the post's opening line; `headline` (up to nine words) sets other words, `direction` says
   what the person wants in their words ("warmer", "bolder"), and `photo_id` builds it around one of the brand's
   own photos.
