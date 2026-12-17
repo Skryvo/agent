@@ -1,13 +1,13 @@
 {
   "identifier": "skryvo",
   "name": "Skryvo",
-  "version": "2.2.0",
+  "version": "3.0.0",
   "author": "Skryvo",
   "authorUrl": "https://skryvo.ai",
   "homepage": "https://skryvo.ai/agents",
   "icon": "https://raw.githubusercontent.com/Skryvo/agent/main/icon.png",
   "cloudEndpoint": "https://api.skryvo.ai/mcp",
-  "description": "Skryvo writes, designs and schedules social posts in your brand's voice, and writes articles, emails, ad copy and product listings too. Connect it to plan a calendar, write any of them, bring in an article you already wrote, schedule them to the accounts and blogs you connected in Skryvo, give each channel its own words, thread, poll or video, move or cancel what is scheduled, approve team posts, and read reach, engagement, best posting times and top posts. Skryvo publishes each post at its time and checks it went live. Everything runs under your Skryvo plan and settings; you sign in once and approve access.",
+  "description": "Skryvo writes, designs and schedules social posts in your brand's voice, and writes articles, emails, ad copy and product listings too. Connect it to plan a calendar, write any of them, bring in an article you already wrote, schedule them to the accounts and blogs you connected in Skryvo, give each channel its own words, thread, poll or video, move or cancel what is scheduled, approve team posts, answer the comments and reviews waiting in your inbox with replies you approve, and read reach, engagement, best posting times and top posts. Skryvo publishes each post at its time and checks it went live. Everything runs under your Skryvo plan and settings; you sign in once and approve access.",
   "tags": [
     "social-media",
     "marketing",
@@ -17,144 +17,228 @@
   ],
   "tools": [
     {
-      "name": "list_brands",
-      "description": "The person's brands: id, name and whether it is their default."
+      "name": "briefing",
+      "description": "What happened and what needs the person, across their brands or the one named: posts that went live since `since` (ISO 8601; omitted, the last day), posts taking off against the account's usual, what needs them (posts and replies waiting for their yes, messages to answer and overdue ones, posts that didn't go out), channels to reconnect with the reason and a fix_url, and what this month still allows. detail true lists more of each."
     },
     {
-      "name": "list_channels",
-      "description": "Connected accounts to post to: id, platform, name, which brands use it, social or blog, whether it needs reconnecting, and what it takes (word limit, required media, video limits, thread length, polls, comments, how a link appears, its own post options and what the person must choose)."
+      "name": "waiting_for_me",
+      "description": "Every post and reply waiting for the person's own yes, oldest first: what it says, its brand, platform and time, who asked (a teammate or the assistant), the message a reply answers, and where to approve it in Skryvo. The first few pictures come as images. needs_person marks replies about money, a legal matter or a complaint, which the person approves in Skryvo."
     },
     {
-      "name": "write_post",
-      "description": "Write a post about `topic` (up to 200 characters; say what matters, e.g. the news, the offer, who it is for) for up to 4 platforms, named by a channel's platform, in the brand's own voice. Pass only what the person said: platforms, tone, language, audience, call_to_action, hashtags, link, and pictures (true for a picture in the brand's look with each post, false for none). When platforms or pictures were left out, the first call writes nothing and returns status confirm: every setting with where it came from (you, brand, brand profile, Skryvo default), the cost in generations and image credits, and what is left this month. Show that as one message, let the person change anything, then call again with their final values and confirmed true. Uses one of the person's generations for the whole batch, plus image credits for pictures. When it needs longer than about 45 seconds, as with pictures, it returns status working with a job_id to check on instead. Nothing is scheduled."
+      "name": "week",
+      "description": "A brand's posts for seven days from start, day by day: time, platform, words, picture, and whether each waits for the person's yes, is scheduled, went out or didn't."
     },
     {
-      "name": "design_picture",
-      "description": "Design one picture for a post in the brand's kept look (its colours, type, logo and own photos), with a copy sized for each platform. If the person added their own design for that format under the brand, the picture follows its layout and style, with its words and logos left out. text: the post it goes with; its opening line is set on the picture unless headline (up to nine words) is given. direction: what the person wants for this picture or how it should differ, in their words, e.g. warmer, closer, bolder or calmer; reference images are added in the app under For this piece. photo_id: the id of one of the brand's own photos, as its design lists them, to build the picture around; omitted, the brand's freshest photo. Takes about a minute and spends the person's Image Studio credits, one picture's worth for each page shape the platforms need (square or wide). Returns each platform's image_url, width and height, the credits used and left; when it needs longer than about 45 seconds, it returns status working with a job_id to check on instead. Nothing is scheduled."
+      "name": "create_post",
+      "description": "Write posts about `about` in the brand's own voice (up to 200 characters: the news, the offer, who it is for), one per platform, with a picture in the brand's look when pictures is true, kept together as a draft in Skryvo. channels: where to post, by name (\"LinkedIn\", \"the bakery's Instagram\") or id; with channels the posts are placed on the calendar at `at` (ISO 8601; omitted, about five minutes from now) and wait there for the person's yes. platforms: write without placing. from_article: an article's id to turn into the posts instead. Pass only what the person said; when platforms or pictures were left to the brand's defaults, the first call writes nothing and answers status confirm with every setting, the cost and what is left: read it to the person, then call again with confirmed true. Uses one generation, plus picture credits. Slow work answers status working with a job_id."
     },
     {
-      "name": "job_status",
-      "description": "Where a slow call is, by the job_id it returned with status working: running, failed (why; nothing was charged) or done, with the same answer the call gives when it finishes in time. Check about every 30 seconds."
+      "name": "picture",
+      "description": "Design the picture of a post in the brand's kept look (colours, type, logo, own photos), sized for each platform, inside its draft in Skryvo. draft_id: a written post's generation_id; without one, text is the post's words and a new draft is kept. headline: up to nine words set on the picture (else the post's opening line). direction: what the person wants, in their words (warmer, closer, bolder, calmer). photo_id: one of the brand's own photos to build it around. A new picture takes the draft's place. About a minute; spends picture credits, one picture's worth for each page shape. Slow work answers status working with a job_id."
     },
     {
-      "name": "post_results",
-      "description": "How published posts did over the last 7, 30 or 90 days: reach, engagement and clicks per channel, the best posting times, what stood out, and the top posts."
+      "name": "approve",
+      "description": "The yes for one post or reply waiting for approval, by its id. Where the person turned on 'my assistant may publish without asking' for the brand in Skryvo, it is approved: a post goes out at its time and a reply is sent now. Otherwise, where the assistant's app can ask the person, it shows them the exact post and they answer there; else it keeps waiting and the person gets a one-tap link by email, or approves it in Skryvo. Replies about money, a legal matter or a complaint are always the person's."
+    },
+    {
+      "name": "change",
+      "description": "Change one post or reply by its id. A post: at moves it (ISO 8601, next quarter hour), text gives its new words, and note alone sends a post waiting for approval back with what should change. A reply: text sets its words; with no text Skryvo writes one in the brand's voice from the thread and the brand's facts, using one of the month's inbox replies. Anything changed waits for a new yes; nothing is sent."
+    },
+    {
+      "name": "cancel",
+      "description": "Take one scheduled post off the calendar before it goes out, by its id."
     },
     {
       "name": "schedule_post",
-      "description": "Schedule one post to each social channel; Skryvo publishes it and checks it went live. at: ISO 8601 time, moved to the next quarter hour; omitted, about 5 minutes from now. link: a web page the post points to (where a channel's link is a destination it becomes the post's button or the pin's target, elsewhere it follows the words). button: a Google Business Profile button, learn_more, book, order, shop, sign_up or call. tiktok_privacy: PUBLIC_TO_EVERYONE, MUTUAL_FOLLOW_FRIENDS, FOLLOWER_OF_CREATOR or SELF_ONLY, as the person chose. image_url: one picture for every channel; images: {channel_id: image_url} gives a channel its own picture, such as the copy sized for its network. by_channel: {channel_id: ...} gives a channel what is its own: text, image_url, video_id, title, options (as the channel's listing names them), thread (the posts that follow), numbered, poll, comments, tiktok and youtube. A channel takes only what its listing says; anything else is refused and nothing is scheduled."
+      "description": "Full control over one post on several channels. Each post waits on the calendar for the person's yes unless the brand lets their assistant publish without asking; Skryvo then publishes it and checks it went live. channel_ids: channels by id or name. at: ISO 8601, moved to the next quarter hour; omitted, about five minutes from now. draft_id: a draft whose pictures go with it. link: a page the post points to. button: a Google Business Profile button, learn_more, book, order, shop, sign_up or call. tiktok_privacy: PUBLIC_TO_EVERYONE, MUTUAL_FOLLOW_FRIENDS, FOLLOWER_OF_CREATOR or SELF_ONLY, as the person chose. image_url: one picture for every channel; images: {channel_id: image_url}. draft: true saves it on the calendar without posting. by_channel: {channel_id: ...} gives a channel its own text, image_url, image_urls, video_id, title, options, thread, numbered, poll, comments, tiktok and youtube, as its listing names them; anything a channel can't take is refused and nothing is scheduled."
     },
     {
-      "name": "list_scheduled_posts",
-      "description": "Social posts from yesterday to the next `days` days, with status and any publish error. A post with written=false is a planned topic Skryvo writes before its time, not an empty post."
+      "name": "channels",
+      "description": "The person's connected channels: platform, name, brands, whether it needs reconnecting with the reason and a fix_url that opens the fix in Skryvo. platform: one platform, with what it takes (word limit, media, video limits, threads, polls, comments, its own options and what the person must choose). every true: also every channel Skryvo offers, connected or not. detail true: what each takes."
     },
     {
-      "name": "cancel_post",
-      "description": "Remove a scheduled post before it goes out."
+      "name": "results",
+      "description": "How published posts did over the last 7, 30 or 90 days, for a brand by name or id: reach, engagements and clicks, by channel, the best times, what stood out and the top posts (three, or ten with detail). article: one article's id instead, for each place it went out and its search numbers."
     },
     {
-      "name": "brand_design",
-      "description": "A brand's design as data: logo, colour roles, fonts, the look it keeps (three AI-designed posts every new post is designed in, the changes left and whether it is kept) and what would make its designs better."
+      "name": "plan",
+      "description": "Plan a week or a month of posts for a brand from start_date (YYYY-MM-DD; omitted, today): each row a date, time, platform, topic and why. topics: what to focus on. platforms: where. Uses one generation and one of the month's calendar plans; adds nothing until the person keeps rows."
     },
     {
-      "name": "change_look",
-      "description": "Change a brand's look: design (its first three posts), closer (to its site), bolder, calmer or photo (another photo) design them again, at most twice and free; keep makes the look on show the one every new post wears. A design takes about two minutes; the brand's design shows it once it lands. Ask the person before keep."
+      "name": "keep_plan",
+      "description": "Add the plan rows the person keeps to the calendar as planned topics, each with its date, time, content_type, topic and platform. Nothing is written or published by this. Free."
     },
     {
       "name": "plan_article",
-      "description": "Plan a blog article about `topic` (3 to 200 characters) in the brand's voice: Skryvo researches it and returns the headline, other headlines, the search phrase it aims at (with its monthly searches, difficulty and whether it is winnable) and other phrases worth aiming at, the outline, its sources and the facts it found in them (each with its source and link), up to three questions only the author can answer, articles the brand already has on it, and the picture plan. Free; uses one of the month's article plans; about a minute. Pass only what the person said: length (words), tone, style (how-to, listicle, comparison, case study, explainer, narrative, opinion, news, review, interview), language, audience and point_of_view; the rest come from the brand's saved defaults. The plan returns status confirm with every setting and where it came from (you, brand, brand profile, Skryvo default), the pictures (cover on or off, 0 to 3 inside, from the brand's defaults), the cost in generations and the most its pictures can use in image credits, and what is left this month. keywords: phrases the person wants to rank for. must_cover: points the article has to make. only_you: facts only the person knows (their numbers, stories, customers). notes: anything else for the writer. sources: up to 3 web pages to read. Show the plan, its settings and its questions as one message and let the person change anything before writing."
+      "description": "Plan a blog article about `topic` (3 to 200 characters) in the brand's voice, free: the headline and others, the search phrase it aims at with its monthly searches and difficulty, the outline, sources and the facts found in them, up to three questions only the author can answer, articles the brand already has on it, the pictures, the cost and what is left; status confirm. Pass only what the person said: length (words), tone, style (how-to, listicle, comparison, case study, explainer, narrative, opinion, news, review, interview), language, audience, point_of_view, keywords, must_cover, only_you (facts only the person knows), notes and up to three sources (web pages to read). Read the plan and its questions to the person before writing. Uses one of the month's article plans; about a minute."
     },
     {
       "name": "write_article",
-      "description": "Write the planned article (plan_id from its plan) in the background; it takes about four minutes and is the same article Skryvo writes in the app, researched, fact-checked and scored. headline: the person's chosen headline. answers: [{question, answer}] for the plan's questions, in the person's words. notes: changes the person asked for. pictures: false for no pictures, true for a cover; inside_pictures: 0 to 3 more inside the article; left out, pictures follow the brand's defaults. tone, audience and point_of_view can change here; a new length, style or language needs a new plan. Uses the person's generations (the plan says how many) and Image Studio credits for pictures; a failed article is not charged. Returns article_id; nothing is published."
-    },
-    {
-      "name": "article_status",
-      "description": "Where an article is: writing (with its stage), failed (why, and that it was not charged) or done, with its title, word count, score out of 100, its markdown, every claim the fact check read (verdict, why and source links) and a link that opens it in Skryvo. Check about once a minute while it writes."
-    },
-    {
-      "name": "article_results",
-      "description": "How a published article is doing: every blog and post it went out as, each with its link, reach, engagements and clicks, and, when the person connected Google Search Console, its search clicks, impressions, click rate and average position. Takes the article's id or its generation id."
-    },
-    {
-      "name": "article_seo",
-      "description": "An article's SEO check, free: its score out of 100, the search phrase it aims at, its word count and each issue (keyword missing from the title, no meta description, no links to sources, heading structure, length), the improvements on offer and whether the next one is free (an article's first is; each after costs one generation)."
+      "description": "Write a planned article (plan_id) in the background, about four minutes: researched, fact-checked and scored, as in the app. headline: the person's pick. answers: [{question, answer}] in their words. notes: changes asked for. pictures: false for none, true for a cover; inside_pictures: 0 to 3. tone, audience and point_of_view can change; a new length, style or language needs a new plan. Uses generations and picture credits; a failed article is not charged. Nothing is published."
     },
     {
       "name": "improve_article",
-      "description": "Improve an article and save it as a new version (the earlier one stays in Skryvo's history). goal: seo fixes every issue the SEO check found and adds links to real sources; geo_citations adds an FAQ that cites the article's own sources, so AI answer engines can quote it; accuracy rewrites only the sentences the fact check disputed. Returns the score before and after, each change and what is left. An article's first improvement is free, each after costs one generation; ask the person first. About a minute."
+      "description": "check_only true: the article's free SEO check (score out of 100, its search phrase, word count, each issue and the improvements on offer). Otherwise improve it and keep it as a new version: goal seo fixes the check's issues and links real sources; geo_citations adds an FAQ citing its own sources for AI answer engines; accuracy rewrites only what the fact check disputed. An article's first improvement is free, each after costs one generation."
     },
     {
       "name": "import_article",
-      "description": "Bring the person's own article in from text or a public address, free, once they say it is theirs to publish."
-    },
-    {
-      "name": "repurpose_article",
-      "description": "Turn a finished article into one native post per platform, in the brand's voice, keeping the article's facts. One generation for all of them; how many platforms at once follows the plan. Returns each post's text, ready to schedule; show them to the person first."
+      "description": "Bring the person's own article in from text (markdown or HTML) or a public address, free within the plan. is_mine: the person says it is theirs to publish; ask them. Every article tool then takes its article_id. One from a live address reaches a blog only as a draft or as an update of that post."
     },
     {
       "name": "publish_article",
-      "description": "Schedule a finished article to a blog channel (kind blog); Skryvo publishes it there with its pictures, headings and search fields, and checks it went live. article_id: from writing it, or its generation_id. at: ISO 8601 time, moved to the next quarter hour; omitted, about 5 minutes from now. as_draft: true sends it to the blog now as a draft the person reviews and publishes there, returning its edit link. original_url: where the article first lives (an https address), so a copy on a blog such as Dev.to credits it as the original. Get the person's go-ahead on the article, the blog and the time first."
+      "description": "Put a finished article on a blog channel (by name or id) at `at` (ISO 8601; omitted, about five minutes from now); it waits for the person's yes unless the brand lets their assistant publish without asking, then Skryvo publishes it with its pictures, headings and search fields. as_draft true sends it to the blog now as a draft and returns its edit link. original_url: where it first lives, credited on copies."
     },
     {
-      "name": "write_email",
-      "description": "Write a marketing email in the brand's voice about `about` (what it promotes or says, and to whom): subject lines, preheader, body in markdown and a call to action. Pass only what the person said: email_type (welcome, promotional, newsletter, follow_up, re_engagement, transactional, announcement), tone, language, audience, call_to_action, length (body words). When email_type was left out, the first call writes nothing and returns status confirm with every setting, where it came from, the cost and what is left; show it as one message, then call again with the person's final values and confirmed true. Uses one generation. Nothing is sent."
+      "name": "job_status",
+      "description": "Where slow work is: a job_id from status working, or an article's id while it is written. Running, failed (why; nothing was charged) or done with its answer. An article done gives its title, words and score; detail true adds its markdown and every claim the fact check read. Check about every 30 seconds."
     },
     {
-      "name": "write_listing",
-      "description": "Write a product listing in the brand's voice, shaped for its marketplace's rules (amazon, shopify, etsy, ebay, walmart, tiktok_shop, google_shopping, woocommerce, saas, landing_page): title, description and feature bullets. product: its name. features: 1 to 10 key features (ask the person when they gave none). Optional: marketplace, tone, audience, language, overview (the seller's own words), price, keywords. When marketplace was left out, the first call writes nothing and returns status confirm with every setting, where it came from, the cost and what is left; show it as one message, then call again with confirmed true. Uses one generation."
+      "name": "brand",
+      "description": "The person's brands, and with one named, its design: logo, colour roles, fonts, the look its posts wear (kept or not, changes left), its own photos and what would make its designs better, with where to see it in Skryvo."
     },
     {
-      "name": "balance",
-      "description": "What the person's plan still allows this month: generations and image credits left, article plans left, when the trial ends, and how many articles, post batches and post pictures that covers. Check it before a large request."
+      "name": "brand_look",
+      "description": "design (its first three posts), closer (to its site), bolder, calmer or photo (another photo) design a brand's look again, at most twice and free, about two minutes; keep makes the look on show the one every new post wears. Admins and the owner only; ask the person before keep."
     },
     {
       "name": "keep_defaults",
-      "description": "Keep the person's choices as the brand's defaults, so later posts or articles use them without being asked. kind: post (platforms, tone, pictures, hashtags, call_to_action) or article (word_count, tone, writing_style, cover_picture, inside_pictures). When a summary lists differs_from_brand, offer once to keep those; call only after the person says yes."
-    },
-    {
-      "name": "list_platforms",
-      "description": "Every channel Skryvo offers, connected or not: its name, social or blog, whether it can be connected today and what it takes. A person connects one in Skryvo under Settings, Connected Accounts."
-    },
-    {
-      "name": "change_post",
-      "description": "Move a scheduled post that has not gone out, change its words, or both. at: ISO 8601 time, moved to the next quarter hour. text: the post's new words on this platform. Replaces what was there, so confirm with the person first."
-    },
-    {
-      "name": "review_post",
-      "description": "Decide a team post waiting for approval, as the person's own decision: approve true lets it go out at its time; approve false sends it back with note saying what should change. Only reviewers, admins and owners can decide."
-    },
-    {
-      "name": "plan_calendar",
-      "description": "Plan a week or a month of social posts for a brand from start_date (YYYY-MM-DD): each row has a date, time, platform, topic and why. topics: what to focus on. platforms: where to post. Uses one generation and one of the month's calendar plans. Adds nothing to the calendar; show it to the person."
-    },
-    {
-      "name": "accept_plan",
-      "description": "Add the rows of a calendar plan the person keeps to the calendar as planned topics, each with its date, time, content_type, topic and platform. Nothing is written or published by this. Free."
-    },
-    {
-      "name": "write_ad",
-      "description": "Write ad copy in the brand's voice, shaped for each ad platform's limits. product: what is advertised. platforms: ad platforms, such as google_ads or meta_ads; a wrong one's refusal names them all. what_it_is, benefits (up to five), link (the landing page) and goal (awareness, consideration or conversion) come from the person. variations: 1 to 6. Uses one generation. No ad is created or run anywhere."
-    },
-    {
-      "name": "find_content",
-      "description": "What this account already made, newest first: id, kind, title, brand and date. kind: article, post, email, listing or ad; omitted, all of them. limit: up to 50."
+      "description": "Keep the person's choices as the brand's defaults, after they say yes. kind: post (platforms, tone, pictures, hashtags, call_to_action) or article (word_count, tone, writing_style, cover_picture, inside_pictures)."
     },
     {
       "name": "add_brand",
-      "description": "Add a brand and read its voice, kit and facts from its website, the same setup the app runs; it takes a few minutes in the background and the brand then appears with the others. It uses no monthly allowance; plans limit how many brands an account holds. Ask the person first."
+      "description": "Add a brand and read its voice, kit and facts from its website, as the app's setup does, in the background over a few minutes. It uses no monthly allowance; plans limit how many brands an account holds. Ask the person first."
+    },
+    {
+      "name": "add_media",
+      "description": "The person's own photo or video into Skryvo: a photo from their camera or files goes into the brand's photo library and returns a photo_id a post can be built around; a video opens an upload and is made ready to post."
+    },
+    {
+      "name": "find",
+      "description": "What this account already made, newest first: id, kind, title, brand and date. kind: article, post, email, listing, ad; video for the person's own finished videos; scheduled for the calendar's posts from yesterday to `days` ahead (up to 90), with status and any publish error. Omitted, all writing. limit: up to 50."
+    },
+    {
+      "name": "write_copy",
+      "description": "Write copy that is not a social post, in the brand's voice. kind email: about (what it promotes, to whom), email_type (welcome, promotional, newsletter, follow_up, re_engagement, transactional, announcement), call_to_action, length; returns subject lines, preheader, body and call to action. kind listing: about is the product, features (1 to 10), marketplace (amazon, shopify, etsy, ebay, walmart, tiktok_shop, google_shopping, woocommerce, saas, landing_page), overview, price, keywords. kind ad: about is what is advertised, platforms (such as google_ads, meta_ads), what_it_is, benefits, link, goal (awareness, consideration, conversion), variations 1 to 6. tone, language and audience fit all three. An email's type or a listing's marketplace left out answers status confirm first; call again with confirmed true. One generation; nothing is sent or run."
+    },
+    {
+      "name": "list_brands",
+      "description": "Deprecated, kept for earlier clients: the person's brands."
+    },
+    {
+      "name": "list_channels",
+      "description": "Deprecated, kept for earlier clients: connected channels with what each takes."
+    },
+    {
+      "name": "list_platforms",
+      "description": "Deprecated, kept for earlier clients: every channel Skryvo offers, connected or not."
+    },
+    {
+      "name": "write_post",
+      "description": "Deprecated, kept for earlier clients: posts about `topic` in the brand's voice, for platforms."
+    },
+    {
+      "name": "repurpose_article",
+      "description": "Deprecated, kept for earlier clients: a finished article as one post per platform."
+    },
+    {
+      "name": "design_picture",
+      "description": "Deprecated, kept for earlier clients: one picture for a post in the brand's kept look, per platform."
+    },
+    {
+      "name": "post_results",
+      "description": "Deprecated, kept for earlier clients: how published posts did over 7, 30 or 90 days."
+    },
+    {
+      "name": "article_results",
+      "description": "Deprecated, kept for earlier clients: how a published article is doing."
+    },
+    {
+      "name": "list_scheduled_posts",
+      "description": "Deprecated, kept for earlier clients: social posts from yesterday to the next `days` days."
+    },
+    {
+      "name": "cancel_post",
+      "description": "Deprecated, kept for earlier clients: removes a scheduled post before it goes out."
+    },
+    {
+      "name": "change_post",
+      "description": "Deprecated, kept for earlier clients: moves a post that has not gone out, changes its words, or both."
+    },
+    {
+      "name": "review_post",
+      "description": "Deprecated, kept for earlier clients: a yes, or a no with a note, on a post waiting for approval."
+    },
+    {
+      "name": "brand_design",
+      "description": "Deprecated, kept for earlier clients: a brand's design as data."
+    },
+    {
+      "name": "change_look",
+      "description": "Deprecated, kept for earlier clients: designs a brand's look again, or keeps the one on show."
+    },
+    {
+      "name": "article_status",
+      "description": "Deprecated, kept for earlier clients: where an article being written is."
+    },
+    {
+      "name": "article_seo",
+      "description": "Deprecated, kept for earlier clients: an article's SEO check, free."
+    },
+    {
+      "name": "write_email",
+      "description": "Deprecated, kept for earlier clients: a marketing email in the brand's voice."
+    },
+    {
+      "name": "write_listing",
+      "description": "Deprecated, kept for earlier clients: a product listing shaped for its marketplace."
+    },
+    {
+      "name": "write_ad",
+      "description": "Deprecated, kept for earlier clients: ad copy shaped for each ad platform's limits."
+    },
+    {
+      "name": "balance",
+      "description": "Deprecated, kept for earlier clients: what this month still allows, with the rest of the day's news."
+    },
+    {
+      "name": "plan_calendar",
+      "description": "Deprecated, kept for earlier clients: a week or a month of post topics for a brand."
+    },
+    {
+      "name": "accept_plan",
+      "description": "Deprecated, kept for earlier clients: adds kept plan rows to the calendar as planned topics."
+    },
+    {
+      "name": "find_content",
+      "description": "Deprecated, kept for earlier clients: what this account already made, newest first."
     },
     {
       "name": "add_video",
-      "description": "Open an upload for the person's own video file (mp4 or mov, up to 1 GB). name: its file name. size: its bytes. Returns its id and an upload_url that takes the file with an HTTP PUT. Agents that can't send files ask the person to upload it in Skryvo instead. Counts against the plan's video storage."
+      "description": "Deprecated, kept for earlier clients: opens an upload for the person's own video file."
     },
     {
       "name": "finish_video",
-      "description": "Read a video once its upload ended and make it ready to schedule. Refused, with the reason, when the file can't be read."
+      "description": "Deprecated, kept for earlier clients: reads an uploaded video and makes it ready to post."
     },
     {
       "name": "list_videos",
-      "description": "The person's own finished videos, uploaded here or in Skryvo: id, name and size."
+      "description": "Deprecated, kept for earlier clients: the person's own finished videos."
+    },
+    {
+      "name": "inbox_today",
+      "description": "Deprecated, kept for earlier clients: what people wrote to the brands that needs the person now."
+    },
+    {
+      "name": "read_inbox_item",
+      "description": "Deprecated, kept for earlier clients: one message with its thread."
+    },
+    {
+      "name": "draft_inbox_reply",
+      "description": "Deprecated, kept for earlier clients: writes or changes the reply to one message; nothing is sent."
+    },
+    {
+      "name": "approve_inbox_reply",
+      "description": "Deprecated, kept for earlier clients: the yes for one drafted reply."
     }
   ]
 }

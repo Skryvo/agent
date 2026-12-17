@@ -53,7 +53,7 @@ List brands and channels, plan a calendar, write posts, articles, emails, ad cop
 person's own article, design a post's picture in the brand's look, schedule with each channel's own words, thread, poll, comments or the person's own
 video, move, change or cancel a post, approve team posts, and read results. Details: https://skryvo.ai/agents/
 
-Every channel says what it takes through the server (`list_channels`, `list_platforms` or `GET /channels`), so
+Every channel says what it takes through the server (`channels` or `GET /channels`), so
 a new channel or option works here with no update to this repo.
 
 ## Where it publishes

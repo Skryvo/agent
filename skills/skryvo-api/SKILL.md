@@ -1,6 +1,6 @@
 ---
 name: skryvo-api
-description: Plan a calendar, write, design pictures for, schedule, change, review, list, cancel and measure social media posts, including the person's own videos, plan, write and publish blog articles, and write marketing emails and product listings, through Skryvo's API with a Skryvo API key. Use in agents that run shell commands but have no Skryvo MCP connection (OpenClaw, Hermes, NanoClaw, Paperclip, Grok Bot, scripts) when the person asks to post or schedule for their brand, write a blog article, check what is scheduled, or see how posts performed.
+description: Catch up on what went live and what waits for the person's yes, then plan a calendar, write, design pictures for, schedule, change, approve, list, cancel and measure social media posts, including the person's own videos, plan, write and publish blog articles, and write marketing emails and product listings, through Skryvo's API with a Skryvo API key. Use in agents that run shell commands but have no Skryvo MCP connection (OpenClaw, Hermes, NanoClaw, Paperclip, Grok Bot, scripts) when the person asks what needs them today, to post or schedule for their brand, to approve a post or reply, write a blog article, check what is scheduled, see how posts performed, or answer comments and reviews waiting in the inbox.
 ---
 
 # Skryvo through its API
@@ -31,6 +31,41 @@ takes articles, not posts. `needs_reconnect: true` can't post: tell the person t
 under Settings › Connected Accounts. `can` says what the channel takes: `words`, `media_required`, `video`,
 `thread_posts`, `poll`, `comments`, `link`, its own `options` and what the person `must_choose`. Rely on it
 rather than on what you remember about a network.
+
+## What happened, and what waits for the person
+
+```bash
+curl -s -H "$AUTH" "$API/briefing?since=2026-12-15T09:00:00Z"   # brand=, detail=true optional
+# {"say","since","brands":[{"id","name","went_live","live","taking_off","needs_you":{"approvals","inbox",
+#  "inbox_overdue","failed"},"failed","channels_to_fix":[{"id","platform","name","reason","fix_url"}]}],"left"}
+curl -s -H "$AUTH" "$API/waiting"                    # brand=, detail=true optional
+# {"say","count","for_yes","items":[{"kind","id","brand","platform","text","picture_url","date","time",
+#  "asked_as","needs_person","message","open_in_skryvo"}]}: posts and replies for a yes, then messages to answer
+curl -s -H "$AUTH" "$API/waiting?item_id=ITEM_ID"   # one message with its thread
+curl -s -H "$AUTH" "$API/week?start=2026-12-16"   # brand= optional; seven days from start
+# {"say","start","end","days":[{"date","label","posts":[{"id","time","platform","text","picture_url","state"}]}],"waiting"}
+```
+
+`say` is one or two sentences in the person's language, ready to read aloud; lead with it. `brand` takes a
+brand's name as the person says it. `fix_url` opens the fix for a channel in Skryvo.
+
+## Nothing goes out without a yes
+
+Skryvo holds the yes on the exact words, pictures, account and time. Posts from `$API/posts`, articles from
+`publish` and inbox replies wait for it. Show the person exactly what will go out, and after their clear yes:
+
+```bash
+curl -s -X POST -H "$AUTH" -H "Content-Type: application/json" "$API/items/ITEM_ID/approve" \
+  -d '{"brand":"BRAND_NAME_OR_ID"}'   # brand optional
+# {"say","kind":"post"|"reply","post":{...,"awaiting_approval","approval"},"reply":{"sent","waits_for_yes"}}
+```
+
+This counts only where the person turned on "my assistant may publish without asking" for the brand in
+Skryvo, which an agent can't set. Otherwise the item keeps waiting (`awaiting_approval: true`, or
+`waits_for_yes: true` for a reply) and the person gets a one-tap link by email, or approves it in Skryvo:
+tell them so plainly, and never say it is posted. Any change to the words, pictures, account or time needs a
+new yes. `needs_person: true` marks replies about money, a legal matter or a complaint: only the person
+approves those, in Skryvo.
 
 ## Write (one generation for the whole call, plus image credits for pictures; schedules nothing)
 
@@ -65,7 +100,7 @@ One picture in the brand's kept look, a copy sized for each platform; about a mi
 post's opening line unless `headline` (up to nine words) is given. A brand with no kept look, or a plan
 out of credits, gets a `detail` saying what to do. Show the pictures before scheduling.
 
-## Schedule (only after the person approves the exact text, channels and time)
+## Schedule (only after the person approves the exact text, channels and time; each post then waits for its yes)
 
 ```bash
 curl -s -X POST -H "$AUTH" -H "Content-Type: application/json" "$API/posts" \
@@ -85,6 +120,14 @@ Send `by_channel`, `{channel_id: {...}}`, to give a channel what is its own: `te
 `comments` (`[{"text","after"}]`), `tiktok`, `youtube` (`{"made_for_kids","privacy","tags"}`). Send only what
 that channel's `can` lists: anything else is refused and nothing is scheduled.
 
+## The person's own photo
+
+```bash
+curl -s -X POST -H "$AUTH" -H "Content-Type: application/json" "$API/photos" \
+  -d '{"brand":"BRAND","url":"https://example.com/photo.jpg"}'  # or "data": base64 bytes; JPG, PNG or WebP up to 5 MB
+# {"say","photo_id","url","brand_id","brand","open_in_skryvo"}: the photo is in the brand's library
+```
+
 ## The person's own video (Skryvo never makes video)
 
 ```bash
@@ -98,7 +141,7 @@ curl -s -X POST -H "$AUTH" "$API/videos/VIDEO_ID/finish"  # {"video_id","status"
 Schedule it with `by_channel.CHANNEL_ID.video_id`. YouTube also needs the person's answer in
 `by_channel.CHANNEL_ID.youtube.made_for_kids`.
 
-## Change a post, review a team post (only on the person's word)
+## Change a post, send one back (only on the person's word)
 
 ```bash
 curl -s -X PATCH -H "$AUTH" -H "Content-Type: application/json" "$API/posts/POST_ID" \
@@ -106,6 +149,23 @@ curl -s -X PATCH -H "$AUTH" -H "Content-Type: application/json" "$API/posts/POST
 curl -s -X POST -H "$AUTH" -H "Content-Type: application/json" "$API/posts/POST_ID/review" \
   -d '{"approve":false,"note":"What should change"}'
 ```
+
+A change waits for a new yes. `review` with `"approve":true` counts exactly as `$API/items/ITEM_ID/approve` does.
+
+## The inbox (replies go out only on the person's word)
+
+```bash
+curl -s -H "$AUTH" "$API/inbox"                       # per brand: what needs the person, most urgent first
+curl -s -H "$AUTH" "$API/inbox/ITEM_ID?brand_id=BRAND_ID"  # one item with its thread
+curl -s -X POST -H "$AUTH" -H "Content-Type: application/json" "$API/inbox/ITEM_ID/draft" \
+  -d '{"brand_id":"BRAND_ID"}'                         # Skryvo writes a reply; add "text" to keep the person's words
+curl -s -X POST -H "$AUTH" -H "Content-Type: application/json" "$API/inbox/ITEM_ID/approve" \
+  -d '{"brand_id":"BRAND_ID"}'                         # the yes, as for $API/items/ITEM_ID/approve
+```
+
+The reply is sent only under the brand's standing yes; otherwise `waits_for_yes: true` and the person approves it.
+`needs_person: true` marks money, legal and complaint threads: draft for them, but only the person approves them,
+in Skryvo. Approve answers 403 for those.
 
 ## The account and the brand's design
 
@@ -154,7 +214,7 @@ curl -s -X POST -H "$AUTH" -H "Content-Type: application/json" "$API/articles" \
 curl -s -H "$AUTH" "$API/articles/ARTICLE_ID"
 # writing: {"status","stage"} · failed: {"status","error","charged":false}
 # done: {"generation_id","title","words","score","markdown","complete","open_in_skryvo"}
-# 4. Publish, only after the person approves the article, the blog and the time:
+# 4. Publish, only after the person approves the article, the blog and the time (it then waits for its yes):
 curl -s -X POST -H "$AUTH" -H "Content-Type: application/json" "$API/articles/ARTICLE_ID/publish" \
   -d '{"channel_id":"BLOG_CHANNEL_ID","at":"2026-11-03T09:00:00+05:00"}'
 # SEO check, free: {"score","keyword","words","issues":[...],"improvements","next_improvement_free","left"}
@@ -225,8 +285,8 @@ and inside_pictures. Language, audience and point of view live on the brand's pr
 ```bash
 curl -s -H "$AUTH" "$API/posts?days=7"              # scheduled and recent posts; written=false is a planned topic
 # Each post's status is what Skryvo shows: draft, scheduled, going_out, posted or didnt_post, with `reason`.
-# awaiting_approval=true is a draft Skryvo wrote that waits for the person's yes; open_in_skryvo is where to approve it.
-# reviewer_approval="waiting" is a post a reviewer in the person's team approves before it goes out; tell the person.
+# awaiting_approval=true waits for a yes on exactly this text, picture, account and time; open_in_skryvo is where
+# to approve it. approval.asked_as says who asked (person, assistant or rule), approval.state where it stands.
 curl -s -X DELETE -H "$AUTH" "$API/posts/POST_ID"   # cancel before it goes out (confirm first)
 curl -s -H "$AUTH" "$API/results?days=30"           # reach, engagement, best times, top posts (7, 30 or 90)
 ```
@@ -248,9 +308,11 @@ curl -s -X DELETE -H "$AUTH" "$API/webhooks/WEBHOOK_ID"
 
 For a step that can't wait a minute, `drafts`, `pictures` and `articles/plan` take `"callback_url"`: they answer
 202 with `{"job_id","status":"running","secret","poll_url"}` and post the usual answer there, signed the same way,
-as `job.done` or `job.failed`. Meanwhile `curl -s -H "$AUTH" "$API/jobs/JOB_ID"` reads it.
+as `job.done`, `job.failed` or `job.cancelled`. Meanwhile `curl -s -H "$AUTH" "$API/jobs/JOB_ID"` reads it, and
+`curl -s -X POST -H "$AUTH" "$API/jobs/JOB_ID/cancel"` stops it and hands back what it charged.
 
-Events: post.published, post.failed, article.ready, article.failed, results.ready. Each body is
+Events: post.published, post.failed, article.ready, article.failed, results.ready, lead.created, channel.disconnected,
+approval.waiting, inbox.needs_person, post.taking_off. Each body is
 `{"id","type","created","test","data"}`; verify `Skryvo-Signature: t=…,v1=…` as the HMAC-SHA256 of
 `<t>.<raw body>` keyed by the secret.
 
