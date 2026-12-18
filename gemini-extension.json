@@ -1,7 +1,7 @@
 {
   "name": "skryvo",
-  "version": "3.0.0",
-  "description": "Write, design and schedule social posts in your brand's voice to the channels you connect, write articles, emails, ads and listings, and see how they performed.",
+  "version": "3.0.1",
+  "description": "Write, design and schedule social posts and blog articles in your brand's voice to the channels and blogs you connect, write emails, ads and listings, and see how they performed.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
     "skryvo": {

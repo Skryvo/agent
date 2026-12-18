@@ -1,6 +1,6 @@
 {
   "name": "skryvo",
-  "description": "Skryvo's plugin for Claude Code: write, design and schedule social posts in your brand's voice, and write articles, emails, ads and listings.",
+  "description": "Skryvo's plugin for Claude Code: write, design and schedule social posts and blog articles in your brand's voice, and write emails, ads and listings.",
   "owner": {
     "name": "Skryvo",
     "email": "support@skryvo.ai"
@@ -9,7 +9,7 @@
     {
       "name": "skryvo",
       "source": "./",
-      "description": "Write, design and schedule social posts in your brand's voice to the channels you connect, write articles, emails, ads and listings, and see how they performed."
+      "description": "Write, design and schedule social posts and blog articles in your brand's voice to the channels and blogs you connect, write emails, ads and listings, and see how they performed."
     }
   ]
 }

@@ -6,7 +6,7 @@
 [![Skryvo for AI agents on AI Agents Listing](https://aiagentslisting.com/skryvo-for-ai-agents/badge.svg?claim=7c86e9e8afe44b63f79e89bd835a07c6)](https://aiagentslisting.com/mcp/skryvo-for-ai-agents)
 
 [Skryvo](https://skryvo.ai) writes social posts, articles, emails, ad copy and listings in your brand's voice, plans
-them on one calendar and publishes them to your channels. This repo connects it to the AI tool you already use: ask Claude, ChatGPT,
+them on one calendar and publishes them to your channels and your blog, or leaves an article there as a draft. This repo connects it to the AI tool you already use: ask Claude, ChatGPT,
 Cursor or another agent to write a week of posts, check each one, and schedule it. Skryvo shows every post and
 waits for your go-ahead before anything is published.
 
