@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "skryvo",
-  "version": "3.0.1",
-  "description": "Write, design and schedule social posts and blog articles in your brand's voice to the channels and blogs you connect, write emails, ads and listings, and see how they performed.",
+  "version": "4.0.0",
+  "description": "Write social posts and fact-checked blog articles in your brand's voice, draw their pictures with the image model you pick, schedule them to your channels and blog, and see how they performed.",
   "author": {
     "name": "Flutter Studio LLC",
     "email": "support@skryvo.ai",
@@ -22,7 +22,7 @@
       "interface": {
         "displayName": "Skryvo",
         "shortDescription": "Schedule posts and articles",
-        "longDescription": "Skryvo writes, designs and schedules social posts and blog articles in your brand's voice, and writes emails, ad copy and product listings too. Connect it to plan a calendar, write a post or a fact-checked article, bring in an article you already wrote, schedule them to the accounts and blogs you connected in Skryvo or leave an article on your blog as a draft, give each channel its own words, thread, poll or video, move or cancel what is scheduled, approve team posts, answer the comments and reviews waiting in your inbox with replies you approve, and read reach, engagement, best posting times and top posts. Skryvo publishes each post at its time and checks it went live. Everything runs under your Skryvo plan and settings; you sign in once and approve access.",
+        "longDescription": "Skryvo writes your social posts and fact-checked blog articles in your brand's voice, draws their pictures with the AI image model you pick, and schedules everything to your channels and blog. Connect it to plan a calendar, write a post or a fact-checked article, bring in an article you already wrote, schedule them to the accounts and blogs you connected in Skryvo or leave an article on your blog as a draft, give each channel its own words, thread, poll or video, move or cancel what is scheduled, approve team posts, answer the comments and reviews waiting in your inbox with replies you approve, and read reach, engagement, best posting times and top posts. Skryvo publishes each post at its time and checks it went live. Everything runs under your Skryvo plan and settings; you sign in once and approve access.",
         "developerName": "Flutter Studio LLC",
         "category": "Productivity",
         "capabilities": [
@@ -43,7 +43,7 @@
         "supportURL": "https://skryvo.ai/agents/#support"
       },
       "publication": {
-        "release_notes": "The listing now says what Skryvo's tools do for blogs too: your assistant plans and writes a fact-checked article, schedules it to your blog or leaves it there as a draft. Ask what happened and what needs you, see everything waiting for your yes with its pictures, and make, approve or change a post or a reply in one step, naming brands and channels the way you say them. Every answer opens with a sentence to read aloud in your language. Nothing goes out without a yes Skryvo holds on the exact words, pictures, account and time: your assistant's yes counts only where you turn on 'my assistant may publish without asking' for a brand in Skryvo; otherwise you approve on the card in your chat, answer your assistant's question where your app can ask, or use the one-tap link Skryvo emails you. Where your app shows cards, posts come as a card with the picture, words, account and time and an Approve button, and your week as a week view. Give your assistant a photo and Skryvo keeps it in the brand's library and builds the posts around it. The server has 26 tools, and the 30 earlier tool names still work.",
+        "release_notes": "Skryvo now does two things, social posts and blog articles: the tools that wrote emails, ad copy and product listings are gone. The server has 25 tools, and 27 earlier tool names still work. Nothing goes out without a yes Skryvo holds on the exact words, pictures, account and time: your assistant's yes counts only where you turn on 'my assistant may publish without asking' for a brand in Skryvo; otherwise you approve on the card in your chat, answer your assistant's question where your app can ask, or use the one-tap link Skryvo emails you.",
         "countries": []
       },
       "review": {

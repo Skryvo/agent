@@ -1,13 +1,13 @@
 {
   "identifier": "skryvo",
   "name": "Skryvo",
-  "version": "3.0.1",
+  "version": "4.0.0",
   "author": "Skryvo",
   "authorUrl": "https://skryvo.ai",
   "homepage": "https://skryvo.ai/agents",
   "icon": "https://raw.githubusercontent.com/Skryvo/agent/main/icon.png",
   "cloudEndpoint": "https://api.skryvo.ai/mcp",
-  "description": "Skryvo writes, designs and schedules social posts and blog articles in your brand's voice, and writes emails, ad copy and product listings too. Connect it to plan a calendar, write a post or a fact-checked article, bring in an article you already wrote, schedule them to the accounts and blogs you connected in Skryvo or leave an article on your blog as a draft, give each channel its own words, thread, poll or video, move or cancel what is scheduled, approve team posts, answer the comments and reviews waiting in your inbox with replies you approve, and read reach, engagement, best posting times and top posts. Skryvo publishes each post at its time and checks it went live. Everything runs under your Skryvo plan and settings; you sign in once and approve access.",
+  "description": "Skryvo writes your social posts and fact-checked blog articles in your brand's voice, draws their pictures with the AI image model you pick, and schedules everything to your channels and blog. Connect it to plan a calendar, write a post or a fact-checked article, bring in an article you already wrote, schedule them to the accounts and blogs you connected in Skryvo or leave an article on your blog as a draft, give each channel its own words, thread, poll or video, move or cancel what is scheduled, approve team posts, answer the comments and reviews waiting in your inbox with replies you approve, and read reach, engagement, best posting times and top posts. Skryvo publishes each post at its time and checks it went live. Everything runs under your Skryvo plan and settings; you sign in once and approve access.",
   "tags": [
     "social-media",
     "marketing",
@@ -117,10 +117,6 @@
       "description": "What this account already made, newest first: id, kind, title, brand and date. kind: article, post, email, listing, ad; video for the person's own finished videos; scheduled for the calendar's posts from yesterday to `days` ahead (up to 90), with status and any publish error. Omitted, all writing. limit: up to 50."
     },
     {
-      "name": "write_copy",
-      "description": "Write copy that is not a social post, in the brand's voice. kind email: about (what it promotes, to whom), email_type (welcome, promotional, newsletter, follow_up, re_engagement, transactional, announcement), call_to_action, length; returns subject lines, preheader, body and call to action. kind listing: about is the product, features (1 to 10), marketplace (amazon, shopify, etsy, ebay, walmart, tiktok_shop, google_shopping, woocommerce, saas, landing_page), overview, price, keywords. kind ad: about is what is advertised, platforms (such as google_ads, meta_ads), what_it_is, benefits, link, goal (awareness, consideration, conversion), variations 1 to 6. tone, language and audience fit all three. An email's type or a listing's marketplace left out answers status confirm first; call again with confirmed true. One generation; nothing is sent or run."
-    },
-    {
       "name": "list_brands",
       "description": "Deprecated, kept for earlier clients: the person's brands."
     },
@@ -183,18 +179,6 @@
     {
       "name": "article_seo",
       "description": "Deprecated, kept for earlier clients: an article's SEO check, free."
-    },
-    {
-      "name": "write_email",
-      "description": "Deprecated, kept for earlier clients: a marketing email in the brand's voice."
-    },
-    {
-      "name": "write_listing",
-      "description": "Deprecated, kept for earlier clients: a product listing shaped for its marketplace."
-    },
-    {
-      "name": "write_ad",
-      "description": "Deprecated, kept for earlier clients: ad copy shaped for each ad platform's limits."
     },
     {
       "name": "balance",

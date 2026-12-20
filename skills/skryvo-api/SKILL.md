@@ -1,6 +1,6 @@
 ---
 name: skryvo-api
-description: Catch up on what went live and what waits for the person's yes, then plan a calendar, write, design pictures for, schedule, change, approve, list, cancel and measure social media posts, including the person's own videos, plan, write and publish blog articles, and write marketing emails and product listings, through Skryvo's API with a Skryvo API key. Use in agents that run shell commands but have no Skryvo MCP connection (OpenClaw, Hermes, NanoClaw, Paperclip, Grok Bot, scripts) when the person asks what needs them today, to post or schedule for their brand, to approve a post or reply, write a blog article, check what is scheduled, see how posts performed, or answer comments and reviews waiting in the inbox.
+description: Catch up on what went live and what waits for the person's yes, then plan a calendar, write, design pictures for, schedule, change, approve, list, cancel and measure social media posts, including the person's own videos, and plan, write and publish blog articles, through Skryvo's API with a Skryvo API key. Use in agents that run shell commands but have no Skryvo MCP connection (OpenClaw, Hermes, NanoClaw, Paperclip, Grok Bot, scripts) when the person asks what needs them today, to post or schedule for their brand, to approve a post or reply, write a blog article, check what is scheduled, see how posts performed, or answer comments and reviews waiting in the inbox.
 ---
 
 # Skryvo through its API
@@ -186,12 +186,9 @@ curl -s -X POST -H "$AUTH" -H "Content-Type: application/json" "$API/calendar/ac
   -d '{"items":[...the rows the person keeps...]}'  # {"added"}: planned topics, none set to publish
 ```
 
-## Ad copy, earlier work, a new brand
+## Earlier work, a new brand
 
 ```bash
-curl -s -X POST -H "$AUTH" -H "Content-Type: application/json" "$API/ads" \
-  -d '{"product":"...","platforms":["google_ads"],"what_it_is":"...","benefits":["..."],"goal":"conversion","link":"https://..."}'
-# {"generation_id","platforms":{...}}: one generation; nothing runs. A wrong platform's refusal names the right ones.
 curl -s -H "$AUTH" "$API/content?kind=article&limit=20"  # {"items":[{"id","kind","title","brand_id","created_at"}]}
 curl -s -X POST -H "$AUTH" -H "Content-Type: application/json" "$API/brands" \
   -d '{"name":"...","website":"https://..."}'  # read in the background. Ask first.
@@ -248,22 +245,6 @@ Add `"as_draft": true` to the publish call to send the article to the blog now a
 carries its `edit_url`, where the person reviews and publishes it. Add `"original_url"` (https) when the article
 first lived elsewhere; every copy credits it as the original. `search` is filled when the person connected
 Google Search Console in Skryvo.
-
-## Emails and product listings (one generation each; nothing is sent)
-
-```bash
-curl -s -X POST -H "$AUTH" -H "Content-Type: application/json" "$API/emails" \
-  -d '{"about":"Our spring menu, for regulars","email_type":"promotional","brand_id":"BRAND_ID"}'
-# {"status":"written","subject_lines","preheader","body","call_to_action","settings"}
-curl -s -X POST -H "$AUTH" -H "Content-Type: application/json" "$API/listings" \
-  -d '{"product":"Oak serving board","features":["Solid oak","Hand oiled"],"marketplace":"etsy"}'
-# {"status":"written","title","listing","settings"}
-```
-
-Email types: welcome, promotional, newsletter, follow_up, re_engagement, transactional, announcement.
-Marketplaces: amazon, shopify, etsy, ebay, walmart, tiktok_shop, google_shopping, woocommerce, saas,
-landing_page. Left out, the type or marketplace comes from the brand and the first call returns
-`status: "confirm"`, as for posts. A listing needs one to ten features; ask the person for them.
 
 ## Balance and the brand's defaults
 
