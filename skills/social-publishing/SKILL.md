@@ -1,6 +1,6 @@
 ---
 name: social-publishing
-description: Catch up on what went live and what waits for the person, then plan, write, picture, schedule, change and approve social media posts, blog articles, marketing emails, ad copy and product listings with Skryvo. Use when the person asks what happened or needs them today, to plan or write content for their brand, post or schedule to their connected social accounts or blogs, post their own video, move, change or cancel a post, approve a post or reply, answer comments and reviews, or learn which posts, articles, channels and times perform best.
+description: Catch up on what went live and what waits for the person, then plan, write, picture, schedule, change and approve social media posts and blog articles with Skryvo. Use when the person asks what happened or needs them today, to plan or write content for their brand, post or schedule to their connected social accounts or blogs, post their own video, move, change or cancel a post, approve a post or reply, answer comments and reviews, or learn which posts, articles, channels and times perform best.
 ---
 
 # Social publishing with Skryvo
@@ -120,7 +120,7 @@ the person to upload it in Skryvo. Post it with `by_channel.video_id`.
 ## Check and change
 
 - `find` with `kind: "scheduled"` shows the calendar's posts with their status and any publish error.
-  Other kinds (article, post, email, listing, ad) find earlier work with the ids other tools take.
+  Other kinds (article, post) find earlier work with the ids other tools take.
 - `change` with an item's id: `at` moves a post, `text` gives new words, and `note` alone sends a waiting
   post back with what should change. On an inbox reply, `text` sets its words; with no `text`, Skryvo
   writes one in the brand's voice from the thread. Nothing is sent, and the change waits for a new yes.
@@ -157,12 +157,6 @@ cover. Numbers arrive about an hour after a post goes live.
 it is theirs to publish (`is_mine`). Ask first. Every article tool then works on its id. A post the person
 wrote themselves needs no writing: pass their words to `schedule_post` as they are.
 
-## Emails, ad copy and product listings
-
-`write_copy` with `kind` `email`, `listing` or `ad` writes in the brand's voice and sends or runs nothing.
-An email without a type or a listing without a marketplace answers `status: "confirm"` first; show it,
-then call again with the person's choices and `confirmed: true`.
-
 ## A new brand, defaults
 
 - `add_brand` reads a brand's voice, kit and facts from its website in the background. Ask first.
@@ -179,6 +173,6 @@ These still work and answer through the tool after the arrow. Use the new names.
 `find` · `cancel_post` → `cancel` · `change_post`, `draft_inbox_reply` → `change` ·
 `review_post` → `approve` or `change` · `approve_inbox_reply` → `approve` · `change_look` → `brand_look` ·
 `article_status` → `job_status` · `article_seo` → `improve_article` ·
-`write_email`, `write_listing`, `write_ad` → `write_copy` · `balance` → `briefing` ·
+`balance` → `briefing` ·
 `plan_calendar` → `plan` · `accept_plan` → `keep_plan` · `add_video`, `finish_video` → `add_media` ·
 `inbox_today`, `read_inbox_item` → `waiting_for_me`

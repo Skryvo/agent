@@ -1,7 +1,7 @@
 {
   "name": "skryvo",
-  "version": "3.0.1",
-  "description": "Write, design and schedule social posts and blog articles in your brand's voice to the channels and blogs you connect, write emails, ads and listings, and see how they performed.",
+  "version": "4.0.0",
+  "description": "Write social posts and fact-checked blog articles in your brand's voice, draw their pictures with the image model you pick, schedule them to your channels and blog, and see how they performed.",
   "author": {
     "name": "Skryvo",
     "url": "https://skryvo.ai"
