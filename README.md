@@ -1,4 +1,6 @@
 # Skryvo for AI agents
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-skryvo-agent-7e353977/badge.svg)](https://www.tensorblock.co/mcp/servers/github-skryvo-agent-7e353977)
+
 
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/skryvo/agent)
 [![Skryvo MCP connector](https://glama.ai/mcp/connectors/ai.skryvo/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/ai.skryvo/mcp)
